@@ -1,6 +1,15 @@
 ---
 title: "跟着 Catlike Coding 学 Unity 性能优化｜用分形追查 CPU、GPU、Jobs 和 Burst"
-description: "这是我跟着 Catlike Coding 的 Unity Basics **Jobs** 一章学习时的笔记。旋转球形分形出自 Jasper Flick 的教程。我在 Unity 6.6 里复现各个阶段，又和 Codex 围绕几个教程代码之外的问题做了对照实验。 [Catlike Coding · Jobs](https://catlikecoding.com/unity/tutorials/basics/jobs/)
+description: "跟着 Catlike Coding 的 Jobs 一章，用球形分形追查 CPU、GPU 和 Scene View 的渲染开销，并逐步实测程序化绘制、Burst 与多核的收益。"
+date: 2026-12-06 00:00:00 +0800
+categories: [游戏开发, Unity]
+tags: [Unity, URP, Built-in, Jobs, Burst, GPU Instancing, 性能优化, Catlike Coding]
+image:
+  path: /assets/img/posts/unity-fractal-jobs/sphere.png
+  alt: Unity 中用程序化实例绘制生成的球形分形
+---
+
+这是我跟着 Catlike Coding 的 Unity Basics **Jobs** 一章学习时的笔记。旋转球形分形出自 Jasper Flick 的教程。我在 Unity 6.6 里复现各个阶段，又和 Codex 围绕几个教程代码之外的问题做了对照实验。 [Catlike Coding · Jobs](https://catlikecoding.com/unity/tutorials/basics/jobs/)
 
 做这一章时，我最早卡在一个判断上。分形从五层升到六层，FPS 掉得很明显。**同一个操作同时让 CPU 多更新几倍对象，也让 GPU 多画几倍几何。我凭什么判断卡在哪一边？** 后来这个问题又延伸成三个疑问：如果改成 Jobs，主线程还在等，那到底省了什么？如果加了 Burst，应该看哪条数据来确认它生效？为什么深度 8 的 GPU 数据在我把 Game View 最大化之后一下子少了将近 29 ms？
 
